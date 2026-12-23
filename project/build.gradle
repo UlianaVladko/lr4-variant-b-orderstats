@@ -1,0 +1,45 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'ru.bmstu.yabd'
+version = '1.0.0'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+application {
+    mainClass = 'ru.bmstu.yabd.stats.OrderStatsApp'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+    testLogging {
+        // Полный текст ошибок нужен в Console Output Jenkins:
+        // «expected: <2> but was: <3>» попадёт в result/build-2.txt.
+        events 'passed', 'skipped', 'failed'
+        exceptionFormat = 'full'
+        showExceptions = true
+        showCauses = true
+        showStackTraces = true
+    }
+}
+
+jar {
+    archiveFileName = 'app.jar'
+    manifest {
+        attributes 'Main-Class': application.mainClass.get()
+    }
+}

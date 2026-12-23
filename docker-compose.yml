@@ -1,0 +1,46 @@
+name: my-lab-git
+services:
+  jenkins:
+    build: ./jenkins
+    user: root
+    environment:
+      JAVA_OPTS: -Djenkins.install.runSetupWizard=false
+      CASC_JENKINS_CONFIG: /config/jenkins.yaml
+    ports:
+      - "127.0.0.1:8180:8080"
+    volumes:
+      - home:/var/jenkins_home
+      - ./jenkins/casc:/config:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./Jenkinsfile:/pipeline/Jenkinsfile:ro
+  data-source:
+    image: nginx:1.29-alpine
+    ports:
+      - "127.0.0.1:8181:80"
+    volumes:
+      - ./data:/usr/share/nginx/html:ro
+  gitea:
+    image: gitea/gitea:1.25.4
+    environment:
+      GITEA__security__INSTALL_LOCK: "true"
+      GITEA__service__DISABLE_REGISTRATION: "true"
+      GITEA__server__ROOT_URL: http://127.0.0.1:3000/
+      GITEA__server__DISABLE_SSH: "true"
+      GITEA__webhook__ALLOWED_HOST_LIST: relay
+      GITEA__database__DB_TYPE: sqlite3
+      GITEA__actions__ENABLED: "false"
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - gitdata:/data
+  relay:
+    image: python:3.12-slim
+    command: python -u /relay.py
+    volumes:
+      - ./jenkins/relay.py:/relay.py:ro
+      - hookstate:/state
+    restart: unless-stopped
+volumes:
+  home:
+  gitdata:
+  hookstate:

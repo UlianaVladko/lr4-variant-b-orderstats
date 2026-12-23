@@ -1,0 +1,195 @@
+#3 5bddc07daec3c9e8008987c0168b69376d5d719e FAILURE
+Started by user ***
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/fxmart
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Source)
+[Pipeline] deleteDir
+[Pipeline] sh
++ set -eu
++ echo 5bddc07daec3c9e8008987c0168b69376d5d719e
++ grep -Ex [0-9a-f]{40}
+5bddc07daec3c9e8008987c0168b69376d5d719e
++ git clone --no-checkout --branch main http://gitea:3000/***/fxmart.git .
+Cloning into '.'...
++ git checkout --detach 5bddc07daec3c9e8008987c0168b69376d5d719e
+HEAD is now at 5bddc07 Introduce defect
++ git rev-parse HEAD
++ test 5bddc07daec3c9e8008987c0168b69376d5d719e = 5bddc07daec3c9e8008987c0168b69376d5d719e
++ git log -1 --oneline
+5bddc07 Introduce defect
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Test)
+[Pipeline] sh
++ docker build --no-cache --progress=plain --target test -t my-lab:test ./project
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.17kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.7s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/eclipse-temurin:21-jdk
+#4 DONE 0.6s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 106B done
+#5 DONE 0.0s
+
+#6 [base 1/5] FROM docker.io/library/eclipse-temurin:21-jdk@sha256:a23dfdaf46f0fed2a5332565fe504fc02cfe0149ca68f6a58722ab96020cf68d
+#6 resolve docker.io/library/eclipse-temurin:21-jdk@sha256:a23dfdaf46f0fed2a5332565fe504fc02cfe0149ca68f6a58722ab96020cf68d 0.0s done
+#6 DONE 0.0s
+
+#7 [base 2/5] WORKDIR /app
+#7 CACHED
+
+#8 [internal] load build context
+#8 transferring context: 64.59kB 0.0s done
+#8 DONE 0.0s
+
+#9 [base 3/5] COPY gradlew settings.gradle build.gradle ./
+#9 DONE 0.1s
+
+#10 [base 4/5] COPY gradle ./gradle
+#10 DONE 0.1s
+
+#11 [base 5/5] RUN chmod +x gradlew
+#11 DONE 0.3s
+
+#12 [test 1/2] COPY src ./src
+#12 DONE 0.1s
+
+#13 [test 2/2] RUN ./gradlew test jar --no-daemon --console=plain
+#13 0.351 Downloading https://services.gradle.org/distributions/gradle-8.14-bin.zip
+#13 2.435 .............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%..............100%
+#13 27.04 
+#13 27.04 Welcome to Gradle 8.14!
+#13 27.04 
+#13 27.04 Here are the highlights of this release:
+#13 27.04  - Java 24 support
+#13 27.04  - GraalVM Native Image toolchain selection
+#13 27.04  - Enhancements to test reporting
+#13 27.04  - Build Authoring improvements
+#13 27.04 
+#13 27.04 For more details see https://docs.gradle.org/8.14/release-notes.html
+#13 27.04 
+#13 27.44 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+#13 30.34 Daemon will be stopped at the end of the build 
+#13 42.64 > Task :compileJava
+#13 42.74 > Task :processResources
+#13 42.74 > Task :classes
+#13 42.74 > Task :jar
+#13 48.54 > Task :compileTestJava
+#13 48.54 > Task :processTestResources NO-SOURCE
+#13 48.64 > Task :testClasses
+#13 51.54 
+#13 51.54 > Task :test
+#13 51.54 
+#13 51.54 OrderStatsTest > revenueIsPriceTimesQuantity() PASSED
+#13 51.74 
+#13 51.74 OrderStatsTest > rerunDoesNotChangeResult() FAILED
+#13 51.74     org.opentest4j.AssertionFailedError: expected: <2> but was: <3>
+#13 51.74         at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+#13 51.74         at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+#13 51.74         at app//org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+#13 51.74         at app//org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+#13 51.74         at app//org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:145)
+#13 51.74         at app//org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:531)
+#13 51.74         at app//ru.bmstu.yabd.stats.OrderStatsTest.rerunDoesNotChangeResult(OrderStatsTest.java:54)
+#13 51.74 
+#13 51.74 OrderStatsTest > duplicateOrderIdIsCountedOnce() FAILED
+#13 51.74     org.gradle.internal.exceptions.DefaultMultiCauseException: дубль orderId A не должен учитываться дважды (2 failures)
+#13 51.74     	org.opentest4j.AssertionFailedError: число уникальных заказов: A и B ==> expected: <2> but was: <3>
+#13 51.74     	org.opentest4j.AssertionFailedError: выручка уникальных заказов: 100 + 50 ==> expected: <150.00> but was: <250.00>
+#13 51.74         at app//org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+#13 51.74         at app//org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+#13 51.74         at app//org.junit.jupiter.api.Assertions.assertAll(Assertions.java:2961)
+#13 51.74         at app//ru.bmstu.yabd.stats.OrderStatsTest.duplicateOrderIdIsCountedOnce(OrderStatsTest.java:26)
+#13 51.74 
+#13 51.74         Caused by:
+#13 51.74         org.opentest4j.AssertionFailedError: число уникальных заказов: A и B ==> expected: <2> but was: <3>
+#13 51.74             at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+#13 51.74             at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+#13 51.74             at app//org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+#13 51.74             at app//org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+#13 51.74             at app//org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:563)
+#13 51.74             at app//ru.bmstu.yabd.stats.OrderStatsTest.lambda$duplicateOrderIdIsCountedOnce$0(OrderStatsTest.java:27)
+#13 51.74             at app//org.junit.jupiter.api.AssertAll.lambda$assertAll$0(AssertAll.java:68)
+#13 51.74             at java.base@21.0.13.1/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+#13 51.74             at java.base@21.0.13.1/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:1024)
+#13 51.74             at java.base@21.0.13.1/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+#13 51.74             at java.base@21.0.13.1/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+#13 51.74             at java.base@21.0.13.1/java.util.stream.ReduceOps$ReduceOp.evaluateSequential(ReduceOps.java:921)
+#13 51.74             at java.base@21.0.13.1/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+#13 51.74             at java.base@21.0.13.1/java.util.stream.ReferencePipeline.collect(ReferencePipeline.java:682)
+#13 51.74             at app//org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:77)
+#13 51.74             ... 3 more
+#13 51.75 
+#13 51.75 3 tests completed, 2 failed
+#13 51.84 
+#13 51.84 > Task :test FAILED
+#13 51.84 
+#13 51.84 FAILURE: Build failed with an exception.
+#13 51.84 
+#13 51.84 * What went wrong:
+#13 51.84 Execution failed for task ':test'.
+#13 51.84 > There were failing tests. See the report at: file:///app/build/reports/tests/test/index.html
+#13 51.84 
+#13 51.84 * Try:
+#13 51.84 > Run with --scan to get full insights.
+#13 51.84 
+#13 51.84 BUILD FAILED in 51s
+#13 51.84 5 actionable tasks: 5 executed
+#13 ERROR: process "/bin/sh -c ./gradlew test jar --no-daemon --console=plain" did not complete successfully: exit code: 1
+------
+ > [test 2/2] RUN ./gradlew test jar --no-daemon --console=plain:
+51.84 
+51.84 * What went wrong:
+51.84 Execution failed for task ':test'.
+51.84 > There were failing tests. See the report at: file:///app/build/reports/tests/test/index.html
+51.84 
+51.84 * Try:
+51.84 > Run with --scan to get full insights.
+51.84 
+51.84 BUILD FAILED in 51s
+51.84 5 actionable tasks: 5 executed
+------
+Dockerfile:17
+--------------------
+  15 |     FROM base AS test
+  16 |     COPY src ./src
+  17 | >>> RUN ./gradlew test jar --no-daemon --console=plain
+  18 |     
+  19 |     # -------------------------------------------------------------- рантайм
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c ./gradlew test jar --no-daemon --console=plain" did not complete successfully: exit code: 1
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Build)
+Stage "Build" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Smoke)
+Stage "Smoke" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+ERROR: script returned exit code 1
+Finished: FAILURE
+
